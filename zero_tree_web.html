@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZERO TREE: una propuesta de máquina inteligente que transforma residuos vegetales en papel.">
+  <title>ZERO TREE | El futuro del papel</title>
+  <style>
+    :root{--green:#174b35;--green2:#2f7951;--lime:#b9d98b;--cream:#f5f7ef;--ink:#17251c}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+    header{min-height:88vh;color:white;background:linear-gradient(115deg,rgba(8,38,25,.92),rgba(22,79,49,.78)),radial-gradient(circle at 80% 20%,#80ad69,#174b35);display:flex;flex-direction:column}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:24px 8%;gap:20px}
+    .brand{font-weight:900;letter-spacing:3px;font-size:1.25rem}
+    nav a{color:white;text-decoration:none;margin-left:22px;font-size:.92rem}
+    nav a:hover{color:var(--lime)}
+    .hero{width:min(1100px,84%);margin:auto; padding:70px 0 110px}
+    .eyebrow{color:var(--lime);font-weight:bold;letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+    h1{font-size:clamp(3.6rem,10vw,8rem);line-height:.9;letter-spacing:-5px;margin:20px 0}
+    h1 span{color:var(--lime)}
+    .hero p{font-size:clamp(1.05rem,2vw,1.35rem);max-width:620px;color:#e3eee4}
+    .cta{display:inline-block;margin-top:24px;background:var(--lime);color:#163b28;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:30px}
+    main{width:min(1100px,86%);margin:auto}
+    section{padding:85px 0}
+    .section-tag{color:var(--green2);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+    h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;color:var(--green);margin:12px 0 22px}
+    .lead{font-size:1.15rem;max-width:760px;color:#4a5b4e}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+    .card{background:white;border:1px solid #e3e9dd;border-radius:18px;padding:25px;box-shadow:0 12px 30px rgba(20,60,35,.05)}
+    .num{font-size:2rem;color:var(--green2);font-weight:900}
+    .card h3{margin:8px 0;color:var(--green)}
+    .dark{background:var(--green);color:white;border-radius:28px;padding:55px;margin:15px 0}
+    .dark h2{color:white}.dark .lead{color:#e1eee2}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+    .step{background:#fff;border-radius:15px;padding:20px;color:var(--ink)}
+    .step b{display:block;color:var(--green2);font-size:1.5rem;margin-bottom:8px}
+    .pill{display:inline-block;background:#e6efdc;color:var(--green);padding:9px 15px;border-radius:30px;margin:7px 7px 0 0;font-weight:bold}
+    .quote{font-size:clamp(1.6rem,4vw,2.7rem);font-weight:bold;color:var(--green);max-width:850px;line-height:1.2}
+    footer{background:#102e20;color:#dce9dc;padding:35px 8%;text-align:center}
+    footer strong{color:var(--lime);letter-spacing:2px}
+    @media(max-width:750px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.cards,.steps{grid-template-columns:1fr}.dark{padding:30px 22px}h1{letter-spacing:-2px}}
+  </style>
+</head>
+<body>
+<header id="inicio">
+  <nav>
+    <div class="brand">ZERO TREE</div>
+    <div><a href="#proyecto">Proyecto</a><a href="#proceso">Proceso</a><a href="#tecnologia">Tecnología</a></div>
+  </nav>
+  <div class="hero">
+    <div class="eyebrow">Innovación · Sostenibilidad · Industria 4.0</div>
+    <h1>ZERO<br><span>TREE</span></h1>
+    <p>El futuro del papel sin depender de la madera. Una propuesta de máquina inteligente capaz de transformar residuos vegetales en papel reutilizable.</p>
+    <a class="cta" href="#proyecto">Descubre el proyecto ↓</a>
+  </div>
+</header>
+
+<main>
+  <section id="proyecto">
+    <div class="section-tag">01 / Nuestra idea</div>
+    <h2>¿Y si los residuos se convirtieran en un recurso?</h2>
+    <p class="lead">ZERO TREE es el diseño conceptual de una máquina que aprovecha hojas, paja y otros restos vegetales para producir papel. Su objetivo es dar una segunda vida a materiales que normalmente se desechan y reducir la dependencia de la madera.</p>
+    <div class="cards">
+      <article class="card"><div class="num">01</div><h3>Reutilizar</h3><p>Aprovecha residuos agrícolas y vegetales como materia prima.</p></article>
+      <article class="card"><div class="num">02</div><h3>Transformar</h3><p>Procesa el material para obtener pasta y formar nuevas hojas de papel.</p></article>
+      <article class="card"><div class="num">03</div><h3>Innovar</h3><p>Integra tecnologías inteligentes para adaptar y supervisar el proceso.</p></article>
+    </div>
+  </section>
+
+  <section id="proceso" class="dark">
+    <div class="section-tag">02 / Cómo funciona</div>
+    <h2>Del residuo al papel</h2>
+    <p class="lead">El proceso se divide en seis etapas. Los sensores supervisan las condiciones durante el funcionamiento.</p>
+    <div class="steps">
+      <div class="step"><b>01</b>Introducción de hojas, paja y restos vegetales.</div>
+      <div class="step"><b>02</b>La IA identifica el material y selecciona el programa.</div>
+      <div class="step"><b>03</b>Trituración de los residuos.</div>
+      <div class="step"><b>04</b>Preparación de la pasta de fibras vegetales.</div>
+      <div class="step"><b>05</b>Prensado y secado de la pasta.</div>
+      <div class="step"><b>06</b>Obtención de nuevas hojas de papel.</div>
+    </div>
+  </section>
+
+  <section id="tecnologia">
+    <div class="section-tag">03 / Industria 4.0</div>
+    <h2>Tecnología al servicio del medioambiente</h2>
+    <p class="lead">ZERO TREE combina dos tecnologías de la Cuarta Revolución Industrial:</p>
+    <div class="cards">
+      <article class="card"><h3>Inteligencia Artificial (IA)</h3><p>Identifica el tipo de residuo y adapta los parámetros del proceso para trabajar con distintos materiales.</p></article>
+      <article class="card"><h3>Internet de las Cosas (IoT)</h3><p>Utiliza sensores conectados para controlar datos como la humedad, la temperatura y la presión.</p></article>
+      <article class="card"><h3>Control inteligente</h3><p>La información de los sensores permite supervisar las etapas y detectar posibles cambios en el proceso.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-tag">04 / Impacto</div>
+    <p class="quote">“Convertir lo que sobra hoy en el papel que necesitaremos mañana.”</p>
+    <p class="lead">La propuesta busca fomentar la reutilización de residuos, impulsar la economía circular y explorar alternativas más sostenibles para fabricar papel.</p>
+    <span class="pill">Menos residuos</span><span class="pill">Economía circular</span><span class="pill">Innovación sostenible</span>
+  </section>
+</main>
+<footer>
+  <strong>ZERO TREE</strong>
+  <p>Proyecto educativo · Cuarta Revolución Industrial</p>
+  <p>Diseñado por el equipo del proyecto</p>
+</footer>
+</body>
+</html>
