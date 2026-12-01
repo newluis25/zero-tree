@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10291f">
+<title>ZERO TREE — Papel con otra raíz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#f4f3e9;--ink:#17271f;--muted:#66736a;--green:#173f2d;--green2:#2e7650;--lime:#c8f169;--line:rgba(23,63,45,.13);--white:#fffdf6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,90%);margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;left:5%;right:5%;z-index:5;color:white;border-bottom:1px solid #ffffff35}
+.logo{font:700 1.15rem 'Space Grotesk';letter-spacing:3px}.logo i{color:var(--lime);font-style:normal}.navlinks{display:flex;gap:30px;font-size:.9rem}.navlinks a{opacity:.82;transition:.2s}.navlinks a:hover{opacity:1;color:var(--lime)}.nav-cta{background:var(--lime);color:#163522;padding:11px 18px;border-radius:30px;font-weight:700}
+.hero{min-height:760px;background:#10291f;position:relative;overflow:hidden;color:white;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-140px;top:80px;background:radial-gradient(circle,#497d4a 0%,#254f36 35%,transparent 70%);opacity:.85}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 90%)}
+.hero-inner{position:relative;z-index:2;padding:145px 0 90px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.kicker{font-size:.76rem;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:700;display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:28px;height:1px;background:var(--lime)}
+h1,h2,h3,p{margin-top:0}h1{font:700 clamp(4.5rem,10vw,8.5rem)/.82 'Space Grotesk';letter-spacing:-.09em;margin:28px 0}.hero h1 span{color:var(--lime)}.hero-copy{max-width:560px;color:#d0dbd1;font-size:1.12rem;line-height:1.8}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{border:0;cursor:pointer;border-radius:999px;padding:15px 23px;font-weight:700;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #0002}.btn-primary{background:var(--lime);color:#173522}.btn-ghost{border:1px solid #ffffff65;color:white;background:transparent}
+.hero-art{height:440px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:390px;height:390px;border:1px solid #d5f59b55;border-radius:50%;animation:spin 30s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 22px var(--lime)}.orbit:before{top:48px;left:42px}.orbit:after{bottom:42px;right:30px}@keyframes spin{to{transform:rotate(360deg)}}
+.machine{width:280px;height:290px;background:linear-gradient(145deg,#f8f6e8,#b8c5a6);border-radius:34px 34px 48px 48px;position:relative;box-shadow:25px 35px 70px #0006,inset -12px -10px 20px #738b6b55;transform:rotate(-5deg)}
+.machine:before{content:"";position:absolute;left:36px;right:36px;top:-30px;height:55px;background:#d8e0c6;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);border-radius:12px}
+.machine-screen{position:absolute;top:40px;left:34px;right:34px;height:90px;background:#183c2b;border-radius:15px;border:5px solid #91a786;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--lime);font:600 .72rem 'Space Grotesk';letter-spacing:2px}.screen-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 10px var(--lime);margin-bottom:8px}
+.machine-slot{position:absolute;top:157px;left:50px;right:50px;height:13px;border-radius:20px;background:#61745b;box-shadow:inset 0 3px 5px #1a2e20}
+.paper{position:absolute;top:175px;left:82px;width:116px;height:70px;background:#fffef5;border-radius:4px;box-shadow:0 6px 12px #263b2b55;transform:rotate(4deg);display:grid;place-items:center;color:#477a4c;font-size:2rem}
+.leaf{position:absolute;font-size:3.3rem;filter:drop-shadow(0 8px 8px #0004);animation:float 4s ease-in-out infinite}.leaf.one{top:42px;right:25px}.leaf.two{bottom:38px;left:10px;animation-delay:-2s}@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+.hero-note{position:absolute;bottom:22px;right:0;color:#c5d6c6;font-size:.75rem;letter-spacing:1px}
+.ticker{background:var(--lime);overflow:hidden;white-space:nowrap;padding:15px 0;color:#193b29;font:700 .8rem 'Space Grotesk';letter-spacing:2px}.ticker span{display:inline-block;padding-left:4%;animation:marquee 24s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--green2);font-weight:700}h2{font:600 clamp(2.6rem,6vw,4.7rem)/.98 'Space Grotesk';letter-spacing:-.065em;color:var(--green);margin:14px 0 0}.section-intro{max-width:390px;color:var(--muted);line-height:1.8;margin:0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.intro-card{background:var(--white);border-radius:25px;padding:35px;min-height:270px;border:1px solid var(--line)}.intro-card.feature{background:var(--green);color:white;position:relative;overflow:hidden}.intro-card.feature:after{content:"✳";position:absolute;right:20px;bottom:-75px;font-size:17rem;color:#ffffff0b}.intro-card h3{font:600 1.7rem 'Space Grotesk';margin:15px 0}.intro-card p{color:var(--muted);line-height:1.8;max-width:460px}.intro-card.feature p{color:#d1dfd2}.mini-label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--green2)}.feature .mini-label{color:var(--lime)}
+.process{background:#e8ebdd}.process .section-head{align-items:end}.process-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:22px}.step-list{display:flex;flex-direction:column;gap:9px}.step-btn{text-align:left;border:1px solid var(--line);border-radius:15px;background:#f8f8f1;padding:17px 19px;cursor:pointer;display:flex;gap:16px;align-items:center;color:var(--ink);transition:.2s}.step-btn .step-no{font:700 1rem 'Space Grotesk';color:var(--green2)}.step-btn.active{background:var(--green);color:white;border-color:var(--green);transform:translateX(5px)}.step-btn.active .step-no{color:var(--lime)}.step-panel{background:var(--green);color:white;border-radius:24px;padding:42px;min-height:390px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.step-panel:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:-110px;bottom:-130px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.panel-number{font:700 5rem/.9 'Space Grotesk';color:var(--lime);letter-spacing:-5px}.step-panel h3{font:600 2.2rem 'Space Grotesk';margin:20px 0 10px}.step-panel p{max-width:490px;color:#d4e1d4;line-height:1.8}.panel-bottom{font-size:.75rem;letter-spacing:2px;color:var(--lime);text-transform:uppercase;z-index:1}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tech-card{border:1px solid var(--line);border-radius:24px;padding:34px;background:var(--white);transition:.25s}.tech-card:hover{transform:translateY(-6px);box-shadow:0 18px 35px #173f2d12}.tech-icon{width:55px;height:55px;border-radius:17px;background:#e6f0d7;display:grid;place-items:center;font-size:1.6rem}.tech-card h3{font:600 1.6rem 'Space Grotesk';color:var(--green);margin:22px 0 10px}.tech-card p{color:var(--muted);line-height:1.8;margin:0}
+.impact{background:var(--green);color:white;position:relative;overflow:hidden}.impact h2{color:white}.impact .eyebrow{color:var(--lime)}.impact .section-intro{color:#d2dfd3}.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff25;margin-top:50px;border:1px solid #ffffff25;border-radius:20px;overflow:hidden}.impact-item{padding:30px;background:#173f2d}.impact-item strong{display:block;color:var(--lime);font:600 2.6rem 'Space Grotesk';margin-bottom:10px}.impact-item p{color:#d4e0d4;margin:0;line-height:1.6}
+.interactive{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.interactive h3{font:600 1.8rem 'Space Grotesk';color:var(--green)}.interactive p{color:var(--muted);line-height:1.7}.range-wrap{background:#eef1e6;padding:25px;border-radius:18px}.range-wrap label{font-weight:700;color:var(--green)}input[type=range]{width:100%;accent-color:var(--green2);margin:24px 0 10px;cursor:pointer}.range-value{font:700 3rem 'Space Grotesk';color:var(--green)}.range-caption{font-size:.82rem;color:var(--muted)}
+.final-cta{padding:110px 0;text-align:center}.final-cta h2{max-width:760px;margin:18px auto}.final-cta p{color:var(--muted);max-width:580px;margin:22px auto 30px;line-height:1.8}
+footer{background:#0d251b;color:#b8c8b9;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-inner strong{color:var(--lime);font:700 1.1rem 'Space Grotesk';letter-spacing:3px}.footer-inner small{font-size:.78rem}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr;padding-top:150px}.hero{min-height:auto}.hero-art{height:370px}.orbit{width:310px;height:310px}.machine{transform:scale(.85) rotate(-5deg)}.navlinks{display:none}.section-head{display:block}.section-intro{margin-top:22px}.intro-grid,.process-layout,.tech-grid,.interactive{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr}.step-panel{min-height:320px}.footer-inner{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a class="logo" href="#inicio">ZERO <i>TREE</i></a>
+  <div class="navlinks"><a href="#idea">La idea</a><a href="#proceso">Proceso</a><a href="#tecnologia">Tecnología</a><a href="#impacto">Impacto</a></div>
+  <a class="nav-cta" href="#proceso">Explorar ↓</a>
+</nav>
+<header class="hero" id="inicio">
+ <div class="wrap hero-inner">
+  <div>
+   <div class="kicker">Una nueva vida para los residuos</div>
+   <h1>ZERO<br><span>TREE.</span></h1>
+   <p class="hero-copy">¿Y si las hojas que caen de los árboles pudieran convertirse en papel? Conoce nuestra propuesta de máquina inteligente que transforma restos vegetales en una nueva oportunidad.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#idea">Descubrir el proyecto ↗</a><a class="btn btn-ghost" href="#proceso">Ver cómo funciona</a></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustración conceptual de una máquina ZERO TREE">
+   <div class="orbit"></div><div class="leaf one">🌿</div><div class="leaf two">🍃</div>
+   <div class="machine"><div class="machine-screen"><div class="screen-dot"></div>ZERO TREE<br>SMART SYSTEM</div><div class="machine-slot"></div><div class="paper">✳</div></div>
+   <div class="hero-note">DISEÑO CONCEPTUAL · INDUSTRIA 4.0</div>
+  </div>
+ </div>
+</header>
+<div class="ticker"><span>♻ REUTILIZAR · TRANSFORMAR · INNOVAR · CUIDAR EL PLANETA · &nbsp; ♻ REUTILIZAR · TRANSFORMAR · INNOVAR · CUIDAR EL PLANETA · &nbsp;</span></div>
+
+<main>
+<section id="idea" class="wrap reveal">
+ <div class="section-head"><div><div class="eyebrow">01 — La idea</div><h2>El papel puede<br>tener otro origen.</h2></div><p class="section-intro">La fabricación de papel utiliza con frecuencia fibras de madera. ZERO TREE plantea aprovechar también residuos vegetales que ya tenemos a nuestro alrededor.</p></div>
+ <div class="intro-grid">
+  <article class="intro-card feature"><div class="mini-label">Nuestra propuesta</div><h3>Una máquina.<br>Una segunda vida.</h3><p>Un sistema que recibe hojas, paja y restos de poda, los procesa y obtiene pasta de fibras vegetales para formar papel.</p></article>
+  <article class="intro-card"><div class="mini-label">¿Qué queremos conseguir?</div><h3>Menos desperdicio.<br>Más aprovechamiento.</h3><p>Dar valor a residuos agrícolas y vegetales, explorar alternativas a la madera y acercar la innovación tecnológica a la sostenibilidad.</p></article>
+ </div>
+</section>
+
+<section id="proceso" class="process reveal">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">02 — Así funciona</div><h2>Seis pasos.<br>Una transformación.</h2></div><p class="section-intro">Pulsa cada etapa para descubrir qué ocurre dentro de nuestra máquina.</p></div>
+  <div class="process-layout">
+   <div class="step-list" role="tablist" aria-label="Etapas del proceso">
+    <button class="step-btn active" role="tab" aria-selected="true" data-step="0"><span class="step-no">01</span> Entrada de residuos</button>
+    <button class="step-btn" role="tab" aria-selected="false" data-step="1"><span class="step-no">02</span> Identificación con IA</button>
+    <button class="step-btn" role="tab" aria-selected="false" data-step="2"><span class="step-no">03</span> Trituración</button>
+    <button class="step-btn" role="tab" aria-selected="false" data-step="3"><span class="step-no">04</span> Preparación de la pasta</button>
+    <button class="step-btn" role="tab" aria-selected="false" data-step="4"><span class="step-no">05</span> Prensado y secado</button>
+    <button class="step-btn" role="tab" aria-selected="false" data-step="5"><span class="step-no">06</span> Papel terminado</button>
+   </div>
+   <div class="step-panel" role="tabpanel" aria-live="polite">
+    <div><div class="panel-number" id="panelNumber">01</div><h3 id="panelTitle">Todo empieza en la naturaleza.</h3><p id="panelText">Se introducen hojas, paja y otros restos vegetales seleccionados. Estos materiales serán la materia prima para fabricar el papel.</p></div>
+    <div class="panel-bottom" id="panelBottom">Materia prima · Entrada</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tecnologia" class="wrap reveal">
+ <div class="section-head"><div><div class="eyebrow">03 — Industria 4.0</div><h2>Inteligencia que<br>cuida recursos.</h2></div><p class="section-intro">La tecnología no está de adorno: ayuda a adaptar y supervisar el proceso de transformación.</p></div>
+ <div class="tech-grid">
+  <article class="tech-card"><div class="tech-icon">🧠</div><h3>Inteligencia Artificial</h3><p>Identifica el tipo de residuo y selecciona el programa de trabajo adecuado según el material introducido.</p></article>
+  <article class="tech-card"><div class="tech-icon">📡</div><h3>Internet de las Cosas</h3><p>Los sensores conectados recogen datos de humedad, temperatura y presión para controlar el funcionamiento.</p></article>
+ </div>
+</section>
+
+<section id="impacto" class="impact reveal">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">04 — El impacto que buscamos</div><h2>Pequeños residuos.<br>Grandes posibilidades.</h2></div><p class="section-intro">ZERO TREE es una propuesta educativa: estos son los beneficios que pretende impulsar, no resultados medidos de una máquina ya fabricada.</p></div>
+  <div class="impact-grid">
+   <div class="impact-item"><strong>01</strong><p>Reutilizar restos vegetales que podrían acabar desechados.</p></div>
+   <div class="impact-item"><strong>02</strong><p>Explorar materias primas alternativas para producir papel.</p></div>
+   <div class="impact-item"><strong>03</strong><p>Promover la economía circular y la innovación sostenible.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap reveal">
+ <div class="section-head"><div><div class="eyebrow">05 — Explora la idea</div><h2>¿Cuántos kilos<br>de residuos?</h2></div><p class="section-intro">Mueve el control para imaginar la cantidad de material vegetal que podría aprovecharse en un ejemplo de trabajo.</p></div>
+ <div class="interactive">
+  <div><h3>Simula la materia prima</h3><p>Este pequeño simulador muestra la cantidad de residuos vegetales que se introducirían en un lote de ejemplo. No calcula una producción real de papel, ya que dependería del tipo de fibra y del diseño final de la máquina.</p></div>
+  <div class="range-wrap"><label for="kg">Residuos vegetales introducidos</label><input id="kg" type="range" min="1" max="50" value="15"><div class="range-value"><span id="kgValue">15</span> kg</div><div class="range-caption">Cantidad elegida para el ejemplo</div></div>
+ </div>
+</section>
+
+<section class="final-cta wrap reveal">
+ <div class="eyebrow">El futuro se puede reinventar</div><h2>Que el papel tenga una segunda vida.</h2><p>ZERO TREE une sostenibilidad e Industria 4.0 para imaginar una forma más inteligente de aprovechar los recursos vegetales.</p>
+ <a class="btn btn-primary" href="#inicio">Volver al inicio ↑</a>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><strong>ZERO TREE</strong><small>Proyecto educativo · Cuarta Revolución Industrial</small><small>Diseñado para imaginar un futuro más sostenible.</small></div></footer>
+<script>
+const data=[
+ ["Todo empieza en la naturaleza.","Se introducen hojas, paja y otros restos vegetales seleccionados. Estos materiales serán la materia prima para fabricar el papel.","Materia prima · Entrada"],
+ ["La máquina reconoce el material.","La Inteligencia Artificial analiza el tipo de residuo y selecciona un programa de trabajo adaptado a sus características.","Inteligencia Artificial · Análisis"],
+ ["Reducimos el tamaño del material.","Los restos vegetales pasan por una fase de trituración para facilitar el tratamiento posterior de sus fibras.","Preparación · Trituración"],
+ ["Preparamos las fibras vegetales.","El material triturado se procesa para obtener una pasta de fibras que servirá como base para formar el papel.","Transformación · Pasta"],
+ ["Damos forma a la nueva hoja.","La pasta se extiende, se prensa y se seca para retirar parte del agua y conseguir una hoja de papel.","Fabricación · Acabado"],
+ ["Un residuo se convierte en recurso.","Se obtiene una hoja de papel elaborada a partir de fibras vegetales. El objetivo es aprovechar materiales que antes se desechaban.","Resultado · Papel"]
+];
+const buttons=[...document.querySelectorAll('.step-btn')];
+buttons.forEach((b)=>b.addEventListener('click',()=>{
+ const i=Number(b.dataset.step);buttons.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',String(i===j));});
+ document.getElementById('panelNumber').textContent=String(i+1).padStart(2,'0');
+ document.getElementById('panelTitle').textContent=data[i][0];
+ document.getElementById('panelText').textContent=data[i][1];
+ document.getElementById('panelBottom').textContent=data[i][2];
+}));
+const slider=document.getElementById('kg');slider.addEventListener('input',()=>document.getElementById('kgValue').textContent=slider.value);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
